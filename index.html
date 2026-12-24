@@ -3,9 +3,22 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Papa Ndiaga Tall — Data Scientist Junior</title>
+<title>Papa Ndiaga Tall, responsable informatique et data scientist</title>
+<meta name="description" content="Portfolio de Papa Ndiaga Tall, responsable informatique au Centre de la Mer et data scientist junior. Projets, compétences et parcours.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Papa Ndiaga Tall, responsable informatique et data scientist">
+<meta property="og:description" content="Data Warehouse, Machine Learning, visualisation et automatisation.">
+<meta property="og:url" content="https://papa10-afk.github.io/">
+<meta name="theme-color" content="#0B1220">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230B1220'/%3E%3Cpath d='M8 23V15M16 23V9M24 23V12' stroke='%23E8A33D' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Semi+Condensed:wght@600;700&display=swap">
+<script>
+/* Applique le thème choisi avant l'affichage, pour éviter un flash. Sombre par défaut. */
+try{ if(localStorage.getItem('theme')==='light'){ document.documentElement.dataset.theme='light'; } }catch(e){}
+</script>
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap');
 
 :root{
   --bg: #0B1220;
@@ -17,25 +30,51 @@
   --amber: #E8A33D;
   --teal: #5FD3C4;
   --blue: #5B8DEF;
+  --nav-bg: rgba(11,18,32,0.85);
+  --cta: #E8A33D;
+  --cta-hover: #F0B354;
+  --teal-soft: rgba(95,211,196,0.08);
+  --teal-line: rgba(95,211,196,0.25);
+  --amber-soft: rgba(232,163,61,0.08);
+  --amber-line: rgba(232,163,61,0.25);
+  color-scheme: dark;
+}
+
+:root[data-theme="light"]{
+  --bg: #F5F7FB;
+  --panel: #FFFFFF;
+  --card: #EDF1F8;
+  --border: #D3DAE7;
+  --text: #0F1830;
+  --muted: #505B73;
+  --amber: #8F5400;
+  --teal: #0A6B60;
+  --blue: #2857C0;
+  --nav-bg: rgba(245,247,251,0.88);
+  --teal-soft: rgba(10,107,96,0.07);
+  --teal-line: rgba(10,107,96,0.28);
+  --amber-soft: rgba(143,84,0,0.07);
+  --amber-line: rgba(143,84,0,0.28);
+  color-scheme: light;
 }
 
 *{ margin:0; padding:0; box-sizing:border-box; }
 
-html{ scroll-behavior:smooth; }
+html{ scroll-behavior:smooth; scroll-padding-top:64px; }
+@media (prefers-reduced-motion: reduce){ html{ scroll-behavior:auto; } }
 
 body{
   background:var(--bg);
   color:var(--text);
-  font-family:'Inter', sans-serif;
+  font-family:'Barlow', Arial, sans-serif;
+  font-size:1.125rem;
   line-height:1.6;
   overflow-x:hidden;
 }
 
-::selection{ background:var(--amber); color:#0B1220; }
+::selection{ background:var(--cta); color:#0B1220; }
 
 a{ color:inherit; text-decoration:none; }
-
-.mono{ font-family:'JetBrains Mono', monospace; }
 
 .wrap{
   max-width:980px;
@@ -46,7 +85,7 @@ a{ color:inherit; text-decoration:none; }
 /* ---------- NAV ---------- */
 nav{
   position:sticky; top:0; z-index:50;
-  background:rgba(11,18,32,0.85);
+  background:var(--nav-bg);
   backdrop-filter:blur(10px);
   border-bottom:1px solid var(--border);
 }
@@ -55,20 +94,43 @@ nav{
   display:flex; align-items:center; justify-content:space-between;
 }
 .navlogo{
-  font-family:'Space Grotesk', sans-serif;
-  font-weight:700; font-size:1.05rem; letter-spacing:0.02em;
+  font-family:'Barlow Semi Condensed', 'Arial Narrow', sans-serif;
+  font-weight:700; font-size:1.2rem; letter-spacing:0.02em;
 }
 .navlogo span{ color:var(--amber); }
-.navlinks{ display:flex; gap:28px; font-size:0.88rem; }
+.navlinks{ display:flex; gap:28px; font-size:1rem; }
 .navlinks a{
   color:var(--muted);
-  font-family:'JetBrains Mono', monospace;
+  font-family:'Barlow', Arial, sans-serif;
   transition:color 0.2s;
 }
 .navlinks a:hover{ color:var(--teal); }
 .navlinks a:focus-visible{ outline:2px solid var(--teal); outline-offset:4px; }
 
-@media (max-width:640px){ .navlinks{ display:none; } }
+
+.navtools{ display:flex; align-items:center; gap:10px; }
+.iconbtn{
+  font-family:'Barlow', Arial, sans-serif;
+  font-size:0.95rem;
+  min-height:40px; padding:0 12px;
+  color:var(--text);
+  background:transparent;
+  border:1px solid var(--border);
+  border-radius:6px;
+  cursor:pointer;
+  transition:color 0.2s, border-color 0.2s;
+}
+.iconbtn:hover{ border-color:var(--teal); color:var(--teal); }
+.iconbtn:focus-visible{ outline:2px solid var(--teal); outline-offset:3px; }
+.menu-btn{ display:none; }
+
+@media (max-width:760px){
+  .navwrap{ flex-wrap:wrap; padding-top:11px; padding-bottom:11px; }
+  .js .menu-btn{ display:block; }
+  .navlinks{ order:3; width:100%; flex-direction:column; gap:0; padding-top:8px; }
+  .navlinks a{ padding:12px 0; }
+  .js .navlinks:not(.open){ display:none; }
+}
 
 /* ---------- HERO ---------- */
 .hero{
@@ -76,10 +138,9 @@ nav{
   position:relative;
 }
 .eyebrow{
-  font-family:'JetBrains Mono', monospace;
+  font-family:'Barlow', Arial, sans-serif;
   color:var(--teal);
-  font-size:0.82rem;
-  letter-spacing:0.08em;
+  font-size:0.95rem;
   margin-bottom:18px;
   display:flex; align-items:center; gap:10px;
 }
@@ -87,12 +148,12 @@ nav{
   content:'';
   width:8px; height:8px; border-radius:50%;
   background:var(--teal);
-  box-shadow:0 0 0 4px rgba(95,211,196,0.15);
+  box-shadow:0 0 0 4px var(--teal-line);
 }
 h1{
-  font-family:'Space Grotesk', sans-serif;
+  font-family:'Barlow Semi Condensed', 'Arial Narrow', sans-serif;
   font-weight:700;
-  font-size:clamp(2.2rem, 5.5vw, 3.6rem);
+  font-size:clamp(2.6rem, 6.4vw, 4.3rem);
   line-height:1.08;
   letter-spacing:-0.01em;
   max-width:760px;
@@ -101,7 +162,7 @@ h1 .accent{ color:var(--amber); }
 .hero p.lead{
   margin-top:22px;
   color:var(--muted);
-  font-size:1.08rem;
+  font-size:1.23rem;
   max-width:560px;
 }
 .hero-actions{
@@ -109,8 +170,8 @@ h1 .accent{ color:var(--amber); }
   display:flex; gap:14px; flex-wrap:wrap;
 }
 .btn{
-  font-family:'JetBrains Mono', monospace;
-  font-size:0.85rem;
+  font-family:'Barlow', Arial, sans-serif;
+  font-size:0.97rem;
   padding:12px 20px;
   border-radius:6px;
   border:1px solid var(--border);
@@ -118,12 +179,12 @@ h1 .accent{ color:var(--amber); }
   display:inline-flex; align-items:center; gap:8px;
 }
 .btn.primary{
-  background:var(--amber);
+  background:var(--cta);
   color:#0B1220;
   font-weight:600;
-  border-color:var(--amber);
+  border-color:var(--cta);
 }
-.btn.primary:hover{ background:#f0b354; }
+.btn.primary:hover{ background:var(--cta-hover); }
 .btn.ghost:hover{ border-color:var(--teal); color:var(--teal); }
 .btn:focus-visible{ outline:2px solid var(--teal); outline-offset:3px; }
 
@@ -134,68 +195,91 @@ h1 .accent{ color:var(--amber); }
   background:var(--panel);
   border:1px solid var(--border);
   border-radius:12px;
-  overflow-x:auto;
 }
 .pipeline-label{
-  font-family:'JetBrains Mono', monospace;
-  font-size:0.75rem;
+  font-family:'Barlow', Arial, sans-serif;
+  font-size:0.95rem;
   color:var(--muted);
   margin-bottom:22px;
-  letter-spacing:0.05em;
 }
 .pipeline-track{
   position:relative;
   display:flex;
-  align-items:center;
   justify-content:space-between;
-  min-width:600px;
-  gap:8px;
 }
 .pipeline-line{
   position:absolute;
-  top:22px; left:22px; right:22px;
+  top:25px; left:10%; right:10%;
   height:2px;
   background:var(--border);
-  z-index:0;
 }
 .pipeline-line-fill{
   position:absolute;
-  top:0; left:0; height:100%;
-  width:0%;
+  top:0; left:0;
+  width:0; height:100%;
   background:linear-gradient(90deg, var(--teal), var(--amber));
-  animation: fillLine 3.2s ease-in-out infinite;
+  animation:flow-x 5s linear infinite alternate;
 }
-@keyframes fillLine{
-  0%{ width:0%; }
-  45%{ width:100%; }
-  70%{ width:100%; }
-  100%{ width:0%; }
+.pipeline-line-fill::after{
+  content:'';
+  position:absolute; right:-5px; top:-4px;
+  width:10px; height:10px; border-radius:50%;
+  background:var(--amber);
+  box-shadow:0 0 0 5px var(--amber-line);
 }
 .stage{
-  position:relative; z-index:1;
-  display:flex; flex-direction:column; align-items:center;
-  gap:10px;
+  position:relative;
   flex:1;
+  display:flex; flex-direction:column; align-items:center;
+  gap:12px;
 }
 .stage-dot{
-  width:44px; height:44px;
+  width:52px; height:52px;
   border-radius:10px;
   background:var(--card);
   border:1px solid var(--border);
   display:flex; align-items:center; justify-content:center;
-  font-family:'JetBrains Mono', monospace;
-  font-size:0.7rem;
-  color:var(--teal);
+  font-family:'Barlow', Arial, sans-serif;
+  font-size:0.95rem;
+  color:var(--muted);
+  animation:5s linear infinite alternate;
 }
 .stage-label{
-  font-family:'JetBrains Mono', monospace;
-  font-size:0.72rem;
+  font-family:'Barlow', Arial, sans-serif;
+  font-size:0.95rem;
   color:var(--muted);
-  text-align:center;
   white-space:nowrap;
 }
+/* chaque étape s'allume quand le point l'atteint, et s'éteint au retour */
+.stage:nth-child(2) .stage-dot{ animation-name:on-1; }
+.stage:nth-child(3) .stage-dot{ animation-name:on-2; }
+.stage:nth-child(4) .stage-dot{ animation-name:on-3; }
+.stage:nth-child(5) .stage-dot{ animation-name:on-4; }
+.stage:nth-child(6) .stage-dot{ animation-name:on-5; }
+@keyframes flow-x{ 0%, 6%{ width:0; } 94%, 100%{ width:100%; } }
+@keyframes flow-y{ 0%, 6%{ height:0; } 94%, 100%{ height:100%; } }
+@keyframes on-1{ 0%, 2%{ color:var(--muted); border-color:var(--border); } 6%, 100%{ color:var(--teal); border-color:var(--teal); } }
+@keyframes on-2{ 0%, 25%{ color:var(--muted); border-color:var(--border); } 29%, 100%{ color:var(--teal); border-color:var(--teal); } }
+@keyframes on-3{ 0%, 47%{ color:var(--muted); border-color:var(--border); } 51%, 100%{ color:var(--teal); border-color:var(--teal); } }
+@keyframes on-4{ 0%, 69%{ color:var(--muted); border-color:var(--border); } 73%, 100%{ color:var(--teal); border-color:var(--teal); } }
+@keyframes on-5{ 0%, 91%{ color:var(--muted); border-color:var(--border); } 95%, 100%{ color:var(--amber); border-color:var(--amber); } }
+
+@media (max-width:640px){
+  .pipeline-track{ flex-direction:column; gap:22px; }
+  .pipeline-line{ top:26px; bottom:26px; left:25px; right:auto; width:2px; height:auto; }
+  .pipeline-line-fill{
+    width:100%; height:0;
+    background:linear-gradient(180deg, var(--teal), var(--amber));
+    animation-name:flow-y;
+  }
+  .pipeline-line-fill::after{ right:-4px; top:auto; bottom:-5px; }
+  .stage{ flex-direction:row; gap:18px; }
+  .stage-label{ font-size:1rem; }
+}
 @media (prefers-reduced-motion: reduce){
-  .pipeline-line-fill{ animation:none; width:100%; }
+  .pipeline-line-fill{ animation:none; width:100%; height:100%; }
+  .pipeline-line-fill::after{ display:none; }
+  .stage-dot{ animation:none; color:var(--teal); border-color:var(--teal); }
 }
 
 /* ---------- SECTIONS ---------- */
@@ -204,14 +288,9 @@ section{ padding:80px 0; border-top:1px solid var(--border); }
   display:flex; align-items:baseline; gap:14px;
   margin-bottom:40px;
 }
-.section-num{
-  font-family:'JetBrains Mono', monospace;
-  color:var(--amber);
-  font-size:0.85rem;
-}
 h2{
-  font-family:'Space Grotesk', sans-serif;
-  font-size:1.7rem;
+  font-family:'Barlow Semi Condensed', 'Arial Narrow', sans-serif;
+  font-size:2.1rem;
   font-weight:600;
 }
 
@@ -233,8 +312,8 @@ h2{
   border-radius:8px;
   padding:16px 18px;
 }
-.fact-k{ font-family:'JetBrains Mono', monospace; font-size:0.72rem; color:var(--teal); margin-bottom:6px; }
-.fact-v{ font-size:0.95rem; }
+.fact-k{ font-family:'Barlow', Arial, sans-serif; font-size:0.95rem; color:var(--teal); margin-bottom:6px; }
+.fact-v{ font-size:1.08rem; }
 
 /* ---------- SKILLS as schema table ---------- */
 .schema{
@@ -242,15 +321,6 @@ h2{
   border-radius:10px;
   overflow:hidden;
 }
-.schema-header{
-  background:var(--panel);
-  padding:14px 20px;
-  font-family:'JetBrains Mono', monospace;
-  font-size:0.78rem;
-  color:var(--muted);
-  border-bottom:1px solid var(--border);
-}
-.schema-header span{ color:var(--teal); }
 .schema-row{
   display:grid;
   grid-template-columns:220px 1fr;
@@ -259,8 +329,8 @@ h2{
 .schema-row:last-child{ border-bottom:none; }
 .schema-col{
   padding:18px 20px;
-  font-family:'JetBrains Mono', monospace;
-  font-size:0.8rem;
+  font-family:'Barlow', Arial, sans-serif;
+  font-size:0.95rem;
   color:var(--amber);
   background:var(--card);
   border-right:1px solid var(--border);
@@ -276,25 +346,16 @@ h2{
   .schema-col{ border-right:none; border-bottom:1px solid var(--border); }
 }
 .tag{
-  font-family:'JetBrains Mono', monospace;
-  font-size:0.76rem;
+  font-family:'Barlow', Arial, sans-serif;
+  font-size:0.95rem;
   padding:5px 10px;
   border-radius:5px;
-  background:rgba(95,211,196,0.08);
-  border:1px solid rgba(95,211,196,0.25);
+  background:var(--teal-soft);
+  border:1px solid var(--teal-line);
   color:var(--teal);
 }
 
 /* ---------- PROJECTS ---------- */
-.query-tag{
-  font-family:'JetBrains Mono', monospace;
-  font-size:0.78rem;
-  color:var(--muted);
-  margin-bottom:30px;
-}
-.query-tag .kw{ color:var(--blue); }
-.query-tag .str{ color:var(--teal); }
-
 .projects{ display:flex; flex-direction:column; gap:18px; }
 .project{
   border:1px solid var(--border);
@@ -309,13 +370,14 @@ h2{
   flex-wrap:wrap;
 }
 .project-title{
-  font-family:'Space Grotesk', sans-serif;
+  font-family:'Barlow Semi Condensed', 'Arial Narrow', sans-serif;
   font-weight:600;
-  font-size:1.15rem;
+  line-height:1.25;
+  font-size:1.4rem;
 }
 .project-badge{
-  font-family:'JetBrains Mono', monospace;
-  font-size:0.7rem;
+  font-family:'Barlow', Arial, sans-serif;
+  font-size:0.95rem;
   color:var(--muted);
   border:1px solid var(--border);
   padding:4px 10px;
@@ -325,17 +387,17 @@ h2{
 .project p.desc{
   color:var(--muted);
   margin:14px 0 16px;
-  font-size:0.95rem;
+  font-size:1.08rem;
 }
 .project-tags{ display:flex; flex-wrap:wrap; gap:8px; margin-bottom:14px; }
 .project-tags .tag{
-  background:rgba(232,163,61,0.08);
-  border-color:rgba(232,163,61,0.25);
+  background:var(--amber-soft);
+  border-color:var(--amber-line);
   color:var(--amber);
 }
 .project-link{
-  font-family:'JetBrains Mono', monospace;
-  font-size:0.82rem;
+  font-family:'Barlow', Arial, sans-serif;
+  font-size:0.95rem;
   color:var(--blue);
   display:inline-flex; align-items:center; gap:6px;
 }
@@ -363,19 +425,20 @@ h2{
   border:2px solid var(--amber);
 }
 .tl-period{
-  font-family:'JetBrains Mono', monospace;
-  font-size:0.75rem;
+  font-family:'Barlow', Arial, sans-serif;
+  font-size:0.95rem;
   color:var(--teal);
   margin-bottom:6px;
 }
 .tl-title{
-  font-family:'Space Grotesk', sans-serif;
+  font-family:'Barlow Semi Condensed', 'Arial Narrow', sans-serif;
   font-weight:600;
-  font-size:1.05rem;
+  line-height:1.25;
+  font-size:1.4rem;
   margin-bottom:4px;
 }
-.tl-sub{ color:var(--muted); font-size:0.9rem; margin-bottom:8px; }
-.tl-desc{ color:var(--muted); font-size:0.9rem; max-width:600px; }
+.tl-sub{ color:var(--muted); font-size:1.03rem; margin-bottom:8px; }
+.tl-desc{ color:var(--muted); font-size:1.03rem; max-width:600px; }
 
 /* ---------- CONTACT ---------- */
 .contact-box{
@@ -395,8 +458,8 @@ footer{
   padding:30px 0 50px;
   text-align:center;
   color:var(--muted);
-  font-family:'JetBrains Mono', monospace;
-  font-size:0.78rem;
+  font-family:'Barlow', Arial, sans-serif;
+  font-size:0.95rem;
 }
 </style>
 </head>
@@ -405,28 +468,32 @@ footer{
 <nav>
   <div class="navwrap">
     <div class="navlogo">PN<span>.</span>TALL</div>
-    <div class="navlinks">
-      <a href="javascript:void(0)" data-target="about">about</a>
-      <a href="javascript:void(0)" data-target="skills">skills</a>
-      <a href="javascript:void(0)" data-target="projects">projects</a>
-      <a href="javascript:void(0)" data-target="path">parcours</a>
-      <a href="javascript:void(0)" data-target="contact">contact</a>
+    <div class="navlinks" id="navlinks">
+      <a href="#about">À propos</a>
+      <a href="#skills">Compétences</a>
+      <a href="#projects">Projets</a>
+      <a href="#path">Parcours</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <div class="navtools">
+      <button class="iconbtn" id="theme-btn" type="button" hidden>Thème clair</button>
+      <button class="iconbtn menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="navlinks">Menu</button>
     </div>
   </div>
 </nav>
 
 <header class="hero">
   <div class="wrap">
-    <div class="eyebrow">disponible pour un stage / alternance data</div>
+    <div class="eyebrow">Responsable informatique au Centre de la Mer</div>
     <h1>Je transforme des données brutes en <span class="accent">décisions</span>.</h1>
-    <p class="lead">Papa Ndiaga Tall — Data Scientist Junior en formation Statistique &amp; Informatique Décisionnelle. De l'ingestion à l'insight : Data Warehouse, Machine Learning et automatisation.</p>
+    <p class="lead">Je m'appelle Papa Ndiaga Tall. Je suis responsable informatique et data scientist junior, avec une formation en statistique. Je travaille sur des Data Warehouses, du Machine Learning et de l'automatisation.</p>
     <div class="hero-actions">
-      <a class="btn primary" href="javascript:void(0)" data-target="projects">Voir les projets</a>
+      <a class="btn primary" href="#projects">Voir les projets</a>
       <a class="btn ghost" href="mailto:tallpapandiaga498@gmail.com">Me contacter</a>
     </div>
 
     <div class="pipeline">
-      <div class="pipeline-label">// mon workflow type</div>
+      <div class="pipeline-label">Mon workflow type</div>
       <div class="pipeline-track">
         <div class="pipeline-line"><div class="pipeline-line-fill"></div></div>
         <div class="stage"><div class="stage-dot">raw</div><div class="stage-label">Données brutes</div></div>
@@ -441,18 +508,20 @@ footer{
 
 <section id="about">
   <div class="wrap">
-    <div class="section-head"><span class="section-num mono">01</span><h2>À propos</h2></div>
+    <div class="section-head"><h2>À propos</h2></div>
     <div class="about-grid">
       <div>
-        <p>Actuellement en <strong>Licence 3 Statistique et Informatique Décisionnelle</strong> à l'EMIA, je me spécialise dans la construction de pipelines data complets : de la collecte à la mise en production d'analyses exploitables.</p>
-        <p>En stage chez <strong>Systalink</strong>, je travaille sur la conception d'un Data Warehouse et sur des projets de segmentation client par Machine Learning — une double casquette Data Engineer / Data Scientist que j'aime beaucoup.</p>
-        <p>Curieux des sujets IA, j'expérimente aussi avec des <strong>agents intelligents</strong> déployés en local pour automatiser des tâches.</p>
+        <p>Je suis <strong>responsable informatique au Centre de la Mer</strong>.</p>
+        <p>J'ai suivi la <strong>Licence 3 Statistique et Informatique Décisionnelle</strong> à l'EMIA (2025-2026) et j'aime suivre la donnée du début à la fin, depuis la collecte jusqu'à l'analyse.</p>
+        <p>Pendant mon stage chez <strong>Systalink</strong>, de mai à novembre 2026, j'ai travaillé sur la conception d'un Data Warehouse et sur des projets de segmentation client par Machine Learning. J'aime beaucoup ce mélange entre data engineering et data science.</p>
+        <p>Je teste aussi des <strong>agents IA</strong> en local pour automatiser des tâches.</p>
       </div>
       <div class="fact-list">
-        <div class="fact"><div class="fact-k">FORMATION</div><div class="fact-v">Licence 3 SID — EMIA</div></div>
-        <div class="fact"><div class="fact-k">STAGE ACTUEL</div><div class="fact-v">Data Scientist / Data Engineer — Systalink</div></div>
-        <div class="fact"><div class="fact-k">FOCUS</div><div class="fact-v">Data Warehouse, ML, EDA, Automatisation IA</div></div>
-        <div class="fact"><div class="fact-k">LOCALISATION</div><div class="fact-v">Sénégal</div></div>
+        <div class="fact"><div class="fact-k">Poste actuel</div><div class="fact-v">Responsable informatique, Centre de la Mer</div></div>
+        <div class="fact"><div class="fact-k">Formation</div><div class="fact-v">Licence 3 SID, EMIA</div></div>
+        <div class="fact"><div class="fact-k">Dernier stage</div><div class="fact-v">Data Scientist / Data Engineer, Systalink</div></div>
+        <div class="fact"><div class="fact-k">Domaines</div><div class="fact-v">Data Warehouse, ML, EDA, Automatisation IA</div></div>
+        <div class="fact"><div class="fact-k">Localisation</div><div class="fact-v">Sénégal</div></div>
       </div>
     </div>
   </div>
@@ -460,54 +529,59 @@ footer{
 
 <section id="skills">
   <div class="wrap">
-    <div class="section-head"><span class="section-num mono">02</span><h2>Compétences</h2></div>
+    <div class="section-head"><h2>Compétences</h2></div>
     <div class="schema">
-      <div class="schema-header"><span>TABLE</span> skills — <span>colonnes:</span> catégorie, outils</div>
 
       <div class="schema-row">
-        <div class="schema-col">langages</div>
+        <div class="schema-col">Langages</div>
         <div class="schema-val">
           <span class="tag">Python</span><span class="tag">SQL</span><span class="tag">R</span>
         </div>
       </div>
       <div class="schema-row">
-        <div class="schema-col">data_wrangling</div>
+        <div class="schema-col">Préparation des données</div>
         <div class="schema-val">
-          <span class="tag">Pandas</span><span class="tag">NumPy</span><span class="tag">Cleaning</span><span class="tag">Encodage</span><span class="tag">Normalisation</span>
+          <span class="tag">Pandas</span><span class="tag">Polars</span><span class="tag">NumPy</span><span class="tag">Nettoyage</span><span class="tag">Encodage</span><span class="tag">Normalisation</span>
         </div>
       </div>
       <div class="schema-row">
-        <div class="schema-col">analyse_exploratoire</div>
+        <div class="schema-col">Statistiques</div>
         <div class="schema-val">
           <span class="tag">Statistiques descriptives</span><span class="tag">Probabilités</span><span class="tag">Corrélations</span><span class="tag">Détection d'anomalies</span>
         </div>
       </div>
       <div class="schema-row">
-        <div class="schema-col">machine_learning</div>
+        <div class="schema-col">Machine learning</div>
         <div class="schema-val">
-          <span class="tag">K-Means</span><span class="tag">Classification</span><span class="tag">Régression</span><span class="tag">Clustering</span><span class="tag">Scikit-learn</span>
+          <span class="tag">K-Means</span><span class="tag">Classification</span><span class="tag">Régression</span><span class="tag">Clustering</span><span class="tag">Scikit-learn</span><span class="tag">Pipelines ML</span>
         </div>
       </div>
       <div class="schema-row">
-        <div class="schema-col">visualisation</div>
+        <div class="schema-col">Visualisation</div>
         <div class="schema-val">
-          <span class="tag">Matplotlib</span><span class="tag">Seaborn</span><span class="tag">Metabase</span>
+          <span class="tag">Matplotlib</span><span class="tag">Seaborn</span><span class="tag">Plotly</span><span class="tag">Metabase</span>
         </div>
       </div>
       <div class="schema-row">
-        <div class="schema-col">bases_de_donnees</div>
+        <div class="schema-col">Bases de données</div>
         <div class="schema-val">
           <span class="tag">MySQL</span><span class="tag">PostgreSQL</span><span class="tag">SQLite</span>
         </div>
       </div>
       <div class="schema-row">
-        <div class="schema-col">data_engineering</div>
+        <div class="schema-col">Data engineering</div>
         <div class="schema-val">
           <span class="tag">Data Warehouse</span><span class="tag">ETL/ELT</span><span class="tag">dbt</span><span class="tag">Modélisation</span>
         </div>
       </div>
       <div class="schema-row">
-        <div class="schema-col">outils</div>
+        <div class="schema-col">Applications et IA</div>
+        <div class="schema-val">
+          <span class="tag">Streamlit</span><span class="tag">API REST</span><span class="tag">Agents IA / LLM</span>
+        </div>
+      </div>
+      <div class="schema-row">
+        <div class="schema-col">Outils</div>
         <div class="schema-val">
           <span class="tag">Docker</span><span class="tag">Git / GitHub</span><span class="tag">Excel (TCD)</span><span class="tag">Jupyter Notebook</span>
         </div>
@@ -518,57 +592,44 @@ footer{
 
 <section id="projects">
   <div class="wrap">
-    <div class="section-head"><span class="section-num mono">03</span><h2>Projets</h2></div>
-    <div class="query-tag"><span class="kw">SELECT</span> * <span class="kw">FROM</span> projects <span class="kw">WHERE</span> status = <span class="str">'terminé'</span> <span class="kw">OR</span> status = <span class="str">'en cours'</span>;</div>
+    <div class="section-head"><h2>Projets</h2></div>
 
     <div class="projects">
 
       <div class="project">
         <div class="project-top">
-          <div class="project-title">Data Warehouse — Systalink</div>
-          <div class="project-badge">stage entreprise</div>
+          <div class="project-title">Data Warehouse chez Systalink</div>
+          <div class="project-badge">Stage</div>
         </div>
-        <p class="desc">Conception et mise en place d'un Data Warehouse pour centraliser, transformer et analyser les données de l'entreprise. Travail sur l'ingestion, la transformation, la modélisation et la préparation des données pour l'aide à la décision.</p>
+        <p class="desc">Pendant mon stage, j'ai participé à la mise en place d'un entrepôt qui réunit les données de l'entreprise pour pouvoir les analyser. J'ai travaillé sur leur ingestion, leur transformation et la modélisation.</p>
         <div class="project-tags">
           <span class="tag">Python</span><span class="tag">SQL</span><span class="tag">PostgreSQL</span><span class="tag">dbt</span><span class="tag">Docker</span><span class="tag">Metabase</span>
         </div>
-        <span class="project-link disabled">Dépôt privé — hébergé sur le GitLab de l'entreprise</span>
+        <span class="project-link disabled">Dépôt privé, hébergé sur le GitLab de l'entreprise</span>
       </div>
 
       <div class="project">
         <div class="project-top">
-          <div class="project-title">Segmentation comportementale des clients — Systalink</div>
-          <div class="project-badge">machine learning</div>
+          <div class="project-title">Segmentation des clients de Systalink</div>
+          <div class="project-badge">Machine learning</div>
         </div>
-        <p class="desc">Analyse et segmentation de la clientèle à partir de données comportementales et commerciales, afin d'identifier des profils clients utiles à la stratégie marketing.</p>
+        <p class="desc">J'ai regroupé les clients selon leurs données comportementales et commerciales avec un K-Means. Le but était de trouver des profils utiles pour le marketing.</p>
         <div class="project-tags">
           <span class="tag">Python</span><span class="tag">Pandas</span><span class="tag">Scikit-learn</span><span class="tag">K-Means</span><span class="tag">Jupyter</span>
         </div>
-        <a class="project-link" href="https://github.com/Papa10-afk/segmentation_clients_systalink" target="_blank" rel="noopener">→ voir sur GitHub</a>
+        <span class="project-link disabled">Dépôt non public</span>
       </div>
 
       <div class="project">
         <div class="project-top">
-          <div class="project-title">Agents IA avec Yokk — SaaS en local</div>
-          <div class="project-badge">IA / agents</div>
+          <div class="project-title">Pokémon Total Predictor</div>
+          <div class="project-badge">Application</div>
         </div>
-        <p class="desc">Conception et expérimentation d'agents intelligents capables d'exécuter des tâches automatisées à partir de données et d'outils configurés localement, intégrés dans des workflows type SaaS.</p>
+        <p class="desc">Une application Streamlit qui récupère les 151 premiers Pokémon sur PokeAPI et calcule leur total à partir de leurs six statistiques. Ce total est une simple somme, donc la régression tombe toujours juste. Le vrai travail est autour : récupérer les données, les préparer et les afficher dans une interface.</p>
         <div class="project-tags">
-          <span class="tag">Python</span><span class="tag">Agents IA / LLM</span><span class="tag">API</span><span class="tag">Docker</span>
+          <span class="tag">Python</span><span class="tag">Polars</span><span class="tag">Scikit-learn</span><span class="tag">Plotly</span><span class="tag">Streamlit</span><span class="tag">Docker</span>
         </div>
-        <span class="project-link disabled">Projet expérimental — dépôt non public</span>
-      </div>
-
-      <div class="project">
-        <div class="project-top">
-          <div class="project-title">Prédiction des prix immobiliers — Californie</div>
-          <div class="project-badge">régression</div>
-        </div>
-        <p class="desc">Projet de Machine Learning appliqué au jeu de données California Housing : préparation des données, exploration et modèle de régression pour estimer le prix médian des logements.</p>
-        <div class="project-tags">
-          <span class="tag">Python</span><span class="tag">Pandas</span><span class="tag">Scikit-learn</span><span class="tag">Régression</span>
-        </div>
-        <a class="project-link" href="https://github.com/Papa10-afk/Immobilier_California" target="_blank" rel="noopener">→ voir sur GitHub</a>
+        <a class="project-link" href="https://github.com/Papa10-afk/pokemon-predictor" target="_blank" rel="noopener">Voir sur GitHub</a>
       </div>
 
     </div>
@@ -577,18 +638,23 @@ footer{
 
 <section id="path">
   <div class="wrap">
-    <div class="section-head"><span class="section-num mono">04</span><h2>Parcours</h2></div>
+    <div class="section-head"><h2>Parcours</h2></div>
     <div class="timeline">
       <div class="tl-item">
-        <div class="tl-period">mai 2026 — novembre 2026</div>
-        <div class="tl-title">Stage — Data Scientist / Data Engineer</div>
-        <div class="tl-sub">Systalink</div>
-        <div class="tl-desc">Conception de solutions Data Warehouse, analyse et transformation des données, projets d'automatisation et d'IA.</div>
+        <div class="tl-period">Poste actuel</div>
+        <div class="tl-title">Responsable informatique</div>
+        <div class="tl-sub">Centre de la Mer</div>
       </div>
       <div class="tl-item">
-        <div class="tl-period">2025 — 2026</div>
-        <div class="tl-title">Licence 3 — Statistique et Informatique Décisionnelle (SID)</div>
-        <div class="tl-sub">EMIA — École des Métiers de l'Informatique et de l'Administration</div>
+        <div class="tl-period">Mai à novembre 2026</div>
+        <div class="tl-title">Stage Data Scientist / Data Engineer</div>
+        <div class="tl-sub">Systalink</div>
+        <div class="tl-desc">Data Warehouse, transformation et analyse des données, automatisation et IA.</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-period">2025-2026</div>
+        <div class="tl-title">Licence 3 Statistique et Informatique Décisionnelle (SID)</div>
+        <div class="tl-sub">EMIA, École des Métiers de l'Informatique et de l'Administration</div>
         <div class="tl-desc">Formation en statistique, bases de données, data science et informatique décisionnelle.</div>
       </div>
     </div>
@@ -598,8 +664,8 @@ footer{
 <section id="contact">
   <div class="wrap">
     <div class="contact-box">
-      <h2>Discutons de votre prochain projet data.</h2>
-      <p>Ouvert aux opportunités de stage, alternance ou premier poste en Data Science.</p>
+      <h2>Me contacter</h2>
+      <p>Pour un projet ou une question, vous pouvez m'écrire.</p>
       <div class="contact-links">
         <a class="btn primary" href="mailto:tallpapandiaga498@gmail.com">Email</a>
         <a class="btn ghost" href="https://www.linkedin.com/search/results/all/?keywords=Papa%20Ndiaga%20Tall" target="_blank" rel="noopener">LinkedIn</a>
@@ -610,17 +676,40 @@ footer{
 </section>
 
 <footer>
-  <div class="wrap">© 2026 Papa Ndiaga Tall — construit avec curiosité pour la donnée.</div>
+  <div class="wrap">© 2026 Papa Ndiaga Tall</div>
 </footer>
 
 <script>
-document.querySelectorAll('[data-target]').forEach(function(el){
-  el.addEventListener('click', function(e){
-    e.preventDefault();
-    var target = document.getElementById(el.getAttribute('data-target'));
-    if(target){ target.scrollIntoView({ behavior:'smooth', block:'start' }); }
+(function(){
+  var root = document.documentElement;
+  var themeBtn = document.getElementById('theme-btn');
+  var menuBtn = document.getElementById('menu-btn');
+  var links = document.getElementById('navlinks');
+  var themeMeta = document.querySelector('meta[name="theme-color"]');
+  root.classList.add('js');
+
+  function syncTheme(){
+    var light = root.dataset.theme === 'light';
+    themeBtn.textContent = light ? 'Thème sombre' : 'Thème clair';
+    themeMeta.content = light ? '#F5F7FB' : '#0B1220';
+  }
+  themeBtn.hidden = false;
+  syncTheme();
+  themeBtn.addEventListener('click', function(){
+    var next = root.dataset.theme === 'light' ? 'dark' : 'light';
+    root.dataset.theme = next;
+    try{ localStorage.setItem('theme', next); }catch(e){}
+    syncTheme();
   });
-});
+
+  function setMenu(open){
+    links.classList.toggle('open', open);
+    menuBtn.setAttribute('aria-expanded', open);
+    menuBtn.textContent = open ? 'Fermer' : 'Menu';
+  }
+  menuBtn.addEventListener('click', function(){ setMenu(!links.classList.contains('open')); });
+  links.addEventListener('click', function(e){ if(e.target.closest('a')){ setMenu(false); } });
+})();
 </script>
 </body>
 </html>
